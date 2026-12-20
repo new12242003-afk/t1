@@ -1,0 +1,31 @@
+{
+  "$schema": "https://supabase.com/schemas/config/v1.json",
+  // Supabase is used as PostgreSQL only: the Rust API is the single client of this database.
+  // Reference: https://supabase.com/docs/guides/local-development/cli/config
+  "project_id": "hospital-personnel",
+
+  "db": {
+    "port": 54322,
+    "shadow_port": 54320,
+    "health_timeout": "2m",
+    // Must match the hosted or self-hosted database (verified in docs/phase-2).
+    "major_version": 17,
+    "pooler": { "enabled": false },
+    "migrations": { "enabled": true, "schema_paths": [] },
+    // Synthetic data is produced by backend/crates/devtools, never by a committed seed file.
+    "seed": { "enabled": false, "sql_paths": [] }
+  },
+
+  // The Data API stays off: no table may be reachable without going through the Rust API.
+  "api": { "enabled": false, "schemas": [], "auto_expose_new_tables": false },
+
+  // Login is handled by the Rust API (decision Q-01), so Supabase Auth is not used.
+  "auth": { "enabled": false, "enable_signup": false },
+
+  "realtime": { "enabled": false },
+  "studio": { "enabled": false },
+  "storage": { "enabled": false },
+  "edge_runtime": { "enabled": false },
+  "analytics": { "enabled": false },
+  "local_smtp": { "enabled": false }
+}

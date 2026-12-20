@@ -31,3 +31,6 @@ supabase/.branches/
 .idea/
 Thumbs.db
 .DS_Store
+
+# Local verification output
+/docs/phase-2/verification/*.log

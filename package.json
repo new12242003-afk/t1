@@ -1,0 +1,12 @@
+{
+  "name": "hospital-personnel-system",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Workspace tooling for the hospital personnel management system (Supabase CLI only)",
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "supabase": "3.7.0"
+  }
+}

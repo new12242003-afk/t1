@@ -1,0 +1,6 @@
+# Keep LF everywhere: SQL and shell files are executed inside Linux containers
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.webp binary
+*.woff2 binary
