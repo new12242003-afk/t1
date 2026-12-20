@@ -1,0 +1,21 @@
+{
+  "name": "personnel-cloudflare",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Runs the website and the API as Cloudflare Containers",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "cf dev",
+    "check": "tsc --noEmit",
+    "deploy": "cf deploy --secrets-file .env.cloud"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "2.2.0",
+    "cf": "1.2.0",
+    "typescript": "7.1.2",
+    "vite": "8.4.4"
+  }
+}

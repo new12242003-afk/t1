@@ -28,11 +28,29 @@ async fn serve() -> Result<(), Box<dyn Error>> {
     Ok(())
 }
 
+/// Completes when the program is asked to stop: Ctrl+C, or SIGTERM from a container host.
 async fn shutdown() {
-    if let Err(error) = tokio::signal::ctrl_c().await {
+    let stopped = tokio::select! {
+        result = tokio::signal::ctrl_c() => result,
+        result = terminate() => result,
+    };
+    if let Err(error) = stopped {
         tracing::error!(%error, "cannot listen for the stop signal");
         std::future::pending::<()>().await;
     }
+}
+
+#[cfg(unix)]
+async fn terminate() -> io::Result<()> {
+    use tokio::signal::unix::{SignalKind, signal};
+
+    signal(SignalKind::terminate())?.recv().await;
+    Ok(())
+}
+
+#[cfg(not(unix))]
+async fn terminate() -> io::Result<()> {
+    std::future::pending().await
 }
 
 /// The password comes from standard input so it does not show up in the process list.

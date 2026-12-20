@@ -18,13 +18,16 @@ export function supabase(args, options = {}) {
   return result.stdout;
 }
 
-/** Runs one SQL statement as the owner of the local database. It travels in a file, not in the process list. */
-export function runSql(sql) {
+/**
+ * Runs SQL as the owner of the local database, or of the one that `target` selects (`--remote=<ref>`).
+ * It travels in a file, not in the process list.
+ */
+export function runSql(sql, target = []) {
   const dir = mkdtempSync(join(tmpdir(), "personnel-sql-"));
   try {
     const file = join(dir, "statement.sql");
     writeFileSync(file, sql, { mode: 0o600 });
-    return supabase(["db", "query", "--file", file]);
+    return supabase(["db", "query", "--file", file, ...target]);
   } finally {
     rmSync(dir, { recursive: true });
   }

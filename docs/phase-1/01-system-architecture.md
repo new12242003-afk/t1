@@ -154,6 +154,8 @@ Phase 4 เริ่มโดย**ไม่ใช้ Redis** แล้ววั�
 
 ## 12. ทางเลือกการ deploy (ตัดสินใน Phase 10 ตาม Q-09)
 
+> 2026-12-20: ผู้ใช้เลือก deploy บน Cloudflare จึงใช้ทางเลือก C กับทั้ง Next.js และ Rust ฐานข้อมูลอยู่บน Supabase Cloud ใช้ได้เฉพาะข้อมูลสมมติจนกว่า DPO จะยืนยันที่ตั้งข้อมูล วิธีทำอยู่ใน [deploy/cloudflare](../../deploy/cloudflare/README.md)
+
 | ทางเลือก | ข้อดี | ข้อพิจารณา |
 |---|---|---|
 | **A. Server หรือ VM ในโรงพยาบาลด้วย Docker Compose + Cloudflare Tunnel (แนะนำ)** | ข้อมูลบน server อยู่ในโรงพยาบาล origin ไม่มี port เปิดรับจากภายนอก และคุมต้นทุนได้ | โรงพยาบาลต้องดูแล server, backup และ patch เอง |

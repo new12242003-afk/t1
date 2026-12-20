@@ -21,6 +21,10 @@ npm start           # เปิด http://127.0.0.1:3000 กด Ctrl+C เพื
 
 `npm run db:setup` ตั้งรหัสผ่านของ `admin` ใหม่ทุกครั้งที่รัน จึงใช้เมื่อลืมรหัสผ่านได้ด้วย
 
+## ขึ้น Cloudflare
+
+ดู [deploy/cloudflare](deploy/cloudflare/README.md)
+
 ## ตรวจโค้ด
 
 ```bash

@@ -1,0 +1,5 @@
+*
+!backend
+!deploy/cloudflare/supabase-ca.crt
+backend/target
+**/.env*
