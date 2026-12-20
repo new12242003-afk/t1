@@ -1,0 +1,33 @@
+# Secrets: only .env.example (without real values) may be committed
+.env*
+!.env.example
+*.pem
+*.key
+
+# Build output and dependencies
+target/
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+
+# Supabase CLI local state
+supabase/.temp/
+supabase/.branches/
+
+# Data files: personnel data must never be committed
+/data/
+*.dump
+*.xlsx
+*.csv
+!docs/**/*.csv
+
+# Vendored skill archives extracted from zip files
+.claude/skills/
+.claude/settings.local.json
+
+# Editors and OS
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
