@@ -12,7 +12,7 @@
     "major_version": 17,
     "pooler": { "enabled": false },
     "migrations": { "enabled": true, "schema_paths": [] },
-    // Synthetic data is produced by backend/crates/devtools, never by a committed seed file.
+    // Synthetic data comes from supabase/demo through `npm run db:setup`.
     "seed": { "enabled": false, "sql_paths": [] }
   },
 

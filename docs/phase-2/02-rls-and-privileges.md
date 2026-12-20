@@ -1,6 +1,7 @@
 # Phase 2 — 02: RLS, DB role และตารางเทียบสิทธิ์
 
 > ใช้แทน [phase-1/07 §4](../phase-1/07-security-design.md) และเพิ่มกฎให้ [phase-1/04 §6](../phase-1/04-rbac-permission-matrix.md)
+> การอ่านรายชื่อและประวัติใช้ `units_with` และ `seconded_staff_with` แทนการเรียก `can_access_staff` ทีละแถว ดูเหตุผลใน [phase-3](../phase-3/README.md)
 > กลไกที่อ้างถึง (รหัส R, S, N) มีชุดทดสอบใน [verification/06-rls-prototype.sql](verification/06-rls-prototype.sql)
 
 ## 1. DB role

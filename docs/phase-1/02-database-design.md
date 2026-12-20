@@ -749,7 +749,7 @@ collation แบบ C หรือ libc เรียงตาม code point ท�
 - ใช้ **Supabase CLI แบบ imperative migrations** ใน `supabase/migrations/` สร้างไฟล์ด้วย `supabase migration new` เท่านั้น ห้ามตั้งชื่อไฟล์เอง (skill `supabase`)
 - **ใส่ใน migration ได้:** ข้อมูลที่ทุกสภาพแวดล้อมต้องมี คือ `permissions`, built-in `roles` และ `role_permissions`
 - **ห้ามใส่ในโค้ดหรือ migration:** ข้อมูลเฉพาะโรงพยาบาล ได้แก่ hospital, unit types, หน่วยงาน และข้อมูลหลักต่างๆ ให้ผู้ดูแลกรอกผ่าน UI หรือ Import เพื่อไม่ hardcode โครงสร้างโรงพยาบาล
-- ข้อมูลสำหรับพัฒนาใช้ generator ข้อมูลสมมติ (`backend/crates/devtools`) ที่สร้างชื่อที่ดูออกชัดว่าไม่ใช่คนจริง
+- ข้อมูลสำหรับพัฒนาใช้ generator ข้อมูลสมมติ (`supabase/demo`) ที่สร้างชื่อที่ดูออกชัดว่าไม่ใช่คนจริง
 - Migration ที่ทำลายข้อมูลต้องได้รับอนุญาตก่อน (CLAUDE.md §10) และใช้รูปแบบ expand/contract
 
 ## 13. Backup และ Recovery

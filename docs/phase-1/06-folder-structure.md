@@ -1,7 +1,8 @@
 # 06 — Project Folder Structure
 
 > Phase 1 · ร่างเพื่อให้ผู้ใช้ตรวจ · 2026-12-20 · ส่งมอบข้อ 8
-> โครงสร้างนี้เป็นข้อเสนอ ยังไม่ได้สร้างไฟล์จริง ไฟล์ทั้งหมดจะถูกสร้างตาม Phase ที่ระบุใน [08](08-development-roadmap.md)
+> **ของจริง:** backend มี 4 crate คือ `api`, `domain`, `store` และ `exporter` ส่วนข้อมูลสมมติอยู่ใน `supabase/demo` ดู [phase-3](../phase-3/README.md)
+> โครงสร้างด้านล่างเป็นข้อเสนอตอนออกแบบ ไฟล์ทั้งหมดจะถูกสร้างตาม Phase ที่ระบุใน [08](08-development-roadmap.md)
 
 ## 1. ระดับบนสุด (Monorepo)
 

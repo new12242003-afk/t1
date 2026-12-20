@@ -10,7 +10,7 @@
 | Base path | `/api/v1` |
 | Authentication | ทุก endpoint ต้องมี `Authorization: Bearer <session token>` ยกเว้น `POST /auth/login` และ health check Next.js อ่าน token จาก cookie `__Host-session` แล้วแนบมา |
 | รูปแบบข้อมูล | JSON แบบ camelCase, วันที่เป็น `YYYY-MM-DD` (ค.ศ.), เวลาเป็น RFC 3339 UTC, ID เป็น UUID |
-| Pagination | `limit` (ค่าเริ่มต้น 25 สูงสุด 100) และ `cursor` ซึ่งเป็นค่าทึบ ผลลัพธ์อยู่ในรูป `{ "data": [...], "page": { "nextCursor": "…", "prevCursor": "…", "total": 1234 } }` |
+| Pagination | `limit` (ค่าเริ่มต้น 25 สูงสุด 100) และ `cursor` ซึ่งเป็นค่าทึบ ผลลัพธ์อยู่ในรูป `{ "data": [...], "page": { "nextCursor": "…", "total": 1234 } }` |
 | การเรียงลำดับ | `sort` รับเฉพาะค่าใน whitelist ของแต่ละ endpoint เช่น `name`, `-name`, `staffCode` หรือ `-updatedAt` |
 | ตัวกรองหน่วยงาน | `unitId` โดย `includeDescendants=true` เป็นค่าเริ่มต้น |
 | Optimistic locking | `PATCH` และ `PUT` ของข้อมูลที่มี `rowVersion` ต้องส่ง `If-Match: "<rowVersion>"` ถ้าไม่ส่งได้ 428 ถ้าค่าไม่ตรงได้ 412 |
@@ -60,7 +60,7 @@ X-Request-Id: 0193f5c5-…
       "workContacts": [{ "type": "extension", "value": "1234" }]
     }
   ],
-  "page": { "nextCursor": "eyJ…", "prevCursor": null, "total": 1 }
+  "page": { "nextCursor": null, "total": 1 }
 }
 ```
 
@@ -112,7 +112,7 @@ X-Request-Id: 0193f5c5-…
 | GET | `/hospitals/{hospitalId}/unit-types` | ประเภทหน่วยงาน รวมรายการที่เป็นตัวกรอง | `org.read` |
 | POST | `/hospitals/{hospitalId}/unit-types` | เพิ่มประเภท | `org.manage` |
 | PATCH | `/unit-types/{unitTypeId}` | แก้ประเภท, `isFilterDimension` หรือ `isActive` | `org.manage` |
-| GET | `/hospitals/{hospitalId}/org-units/tree?includeInactive=&withCounts=` | ต้นไม้ทั้งโรงพยาบาลพร้อมจำนวนคน | `org.read` |
+| GET | `/hospitals/{hospitalId}/org-units/tree` | หน่วยงานที่เปิดใช้ทั้งหมดพร้อม `parentUnitId` และจำนวนคน (รายการเรียงแถว) | `org.read` |
 | GET | `/org-units/{unitId}` | รายละเอียด, breadcrumb, หัวหน้า และจำนวนคนในหน่วยโดยตรงและรวมหน่วยย่อย | `org.read` |
 | POST | `/org-units` | เพิ่มหน่วย `{hospitalId, parentUnitId, unitTypeId, code, nameTh, nameEn}` | `org.manage` |
 | PATCH | `/org-units/{unitId}` | แก้ชื่อ รหัส ประเภท หรือลำดับ (If-Match) | `org.manage` |
@@ -203,7 +203,7 @@ X-Request-Id: 0193f5c5-…
 
 | Method | Path | คำอธิบาย | สิทธิ์ |
 |---|---|---|---|
-| POST | `/hospitals/{hospitalId}/exports` | ส่ง `{format: xlsx\|csv, filters, fields[], reason}` ระบบตรวจว่าผู้ใช้มีสิทธิ์ในทุกฟิลด์ที่ขอ แล้ว stream ไฟล์ออกไป จำกัด 20,000 แถว และ**บันทึก audit `export`** พร้อมตัวกรอง ฟิลด์ และจำนวนแถว | `export.directory`, `export.professional` และ `export.personal` ตามระดับของฟิลด์ |
+| POST | `/hospitals/{hospitalId}/exports` | ส่ง `{format: pdf\|xlsx\|docx, filters, fields[], reason}` ระบบตรวจว่าผู้ใช้มีสิทธิ์ในทุกฟิลด์ที่ขอ แล้ว stream ไฟล์ออกไป จำกัด 20,000 แถว และ**บันทึก audit `export`** พร้อมตัวกรอง ฟิลด์ และจำนวนแถว | `export.directory`, `export.professional` และ `export.personal` ตามระดับของฟิลด์ |
 
 CSV ใส่ UTF-8 BOM เพื่อให้ Excel แสดงภาษาไทยถูกต้อง และทุกเซลล์ที่ขึ้นต้นด้วย `= + - @` จะถูกใส่ `'` นำหน้าเพื่อป้องกัน formula injection
 

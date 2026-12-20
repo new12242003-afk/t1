@@ -1,0 +1,31 @@
+[package]
+name = "api"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+argon2 = "0.6"
+axum = { version = "0.8", default-features = false, features = ["http1", "json", "macros", "query", "tokio"] }
+domain.workspace = true
+exporter.workspace = true
+getrandom = "0.4"
+serde.workspace = true
+serde_json.workspace = true
+sha2 = "0.11"
+store.workspace = true
+thiserror.workspace = true
+time.workspace = true
+tokio.workspace = true
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", default-features = false, features = ["fmt"] }
+uuid.workspace = true
+
+[dev-dependencies]
+http-body-util = "0.1"
+sqlx.workspace = true
+tower = { version = "0.5", features = ["util"] }
+
+[lints]
+workspace = true

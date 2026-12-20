@@ -1,0 +1,5 @@
+# Windows builds use Rust's own linker, so neither Visual Studio nor MinGW is needed.
+# scripts/cargo.mjs also puts Rust's llvm-dlltool on PATH.
+[target.x86_64-pc-windows-gnu]
+linker = "rust-lld"
+rustflags = ["-C", "linker-flavor=ld.lld"]

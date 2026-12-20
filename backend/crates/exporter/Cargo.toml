@@ -1,0 +1,19 @@
+[package]
+name = "exporter"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+# Thai has no spaces between words, so wrapping a table cell needs a dictionary.
+icu_segmenter = { version = "2.4", default-features = false, features = ["compiled_data"] }
+krilla = { version = "0.8", default-features = false }
+rust_xlsxwriter = "0.106"
+rustybuzz = "0.20"
+thiserror.workspace = true
+# The version rust_xlsxwriter already brings in.
+zip = { version = "9", default-features = false, features = ["deflate"] }
+
+[lints]
+workspace = true
