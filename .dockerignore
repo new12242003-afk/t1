@@ -1,0 +1,11 @@
+# For `cf deploy`, which reads only this file and not the ones beside the Dockerfiles.
+*
+!backend
+!frontend
+!deploy/cloudflare/supabase-ca.crt
+**/target
+**/node_modules
+**/.next
+**/next-env.d.ts
+**/*.tsbuildinfo
+**/.env*

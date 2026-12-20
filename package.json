@@ -10,7 +10,8 @@
     "db:setup": "node scripts/setup-db.mjs",
     "db:start": "supabase db start",
     "db:stop": "supabase stop",
-    "build": "node scripts/cargo.mjs build --release && npm --prefix frontend run build",
+    "build": "node scripts/build.mjs",
+    "deploy": "node scripts/deploy.mjs",
     "start": "node scripts/start.mjs",
     "test:api": "node scripts/test-api.mjs",
     "lint:api": "node scripts/cargo.mjs clippy --workspace --all-targets -- -D warnings && node scripts/cargo.mjs fmt --check"

@@ -10,8 +10,8 @@ import { DurableObject, WorkerEntrypoint } from "cloudflare:workers";
 
 /** Exists only inside the website's container; ApiGateway answers it. */
 const API_HOST = "api.internal";
-/** Close to the database in Singapore. Only the first start ever reads it. */
-const NEARBY = { locationHint: "apac-se" } as const;
+/** Close to the database in London, because one page needs many queries. Only the first start ever reads it. */
+const NEARBY = { locationHint: "weur" } as const;
 const INACTIVITY_TIMEOUT_MS = 15 * 60 * 1000;
 const STOP_TIMEOUT_MS = 10 * 1000;
 const SIGTERM = 15;

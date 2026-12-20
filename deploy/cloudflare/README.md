@@ -1,14 +1,14 @@
 # Deploy บน Cloudflare
 
 ```
-เบราว์เซอร์ → Cloudflare Access → Worker → container เว็บ (Next.js) → container API (Rust) → Supabase (สิงคโปร์)
+เบราว์เซอร์ → Cloudflare Access → Worker → container เว็บ (Next.js) → container API (Rust) → Supabase
 ```
 
 - container เว็บออกอินเทอร์เน็ตไม่ได้และไม่มีรหัสฐานข้อมูล ติดต่อได้เฉพาะ API
 - container API ไม่มี URL สาธารณะ
 - ถ้ายังไม่เปิด Access ระบบตอบ 403 ทุกหน้า
 
-**ใช้ได้เฉพาะข้อมูลสมมติ** จนกว่าจะทำรายการ "ก่อนใช้กับข้อมูลจริง" ใน [docs/phase-3](../../docs/phase-3/README.md) ครบ ข้อมูลจะอยู่ที่สิงคโปร์ จึงต้องให้ DPO ยืนยันก่อน (Q-09)
+**ใช้ได้เฉพาะข้อมูลสมมติ** จนกว่าจะทำรายการ "ก่อนใช้กับข้อมูลจริง" ใน [docs/phase-3](../../docs/phase-3/README.md) ครบ ฐานข้อมูลปัจจุบันอยู่ที่ลอนดอน (`eu-west-2`) จึงต้องให้ DPO ยืนยันก่อน (Q-09)
 
 ## สิ่งที่ต้องมี
 
@@ -17,11 +17,11 @@
 | Cloudflare | Workers Paid เริ่มที่ 5 ดอลลาร์ต่อเดือน บวกค่า container ตามเวลาที่เปิดใช้ |
 | Supabase | Free ใช้ทดลองได้ แต่หยุดเองเมื่อไม่ใช้ 1 สัปดาห์และไม่มี backup ส่วน Pro เริ่มที่ 25 ดอลลาร์ต่อเดือน |
 
-ต้องเปิด Docker Desktop ตอน deploy เพราะ image ถูก build บนเครื่องนี้
+deploy จากเครื่องนี้ต้องเปิด Docker Desktop เพราะ image ถูก build บนเครื่อง
 
 ## ครั้งแรก
 
-1. สร้างโปรเจกต์ที่ [supabase.com](https://supabase.com/dashboard) เลือก region **Southeast Asia (Singapore)** เปลี่ยนทีหลังไม่ได้
+1. สร้างโปรเจกต์ที่ [supabase.com](https://supabase.com/dashboard) region เปลี่ยนทีหลังไม่ได้ และต้องตรงกับ `NEARBY` ใน `src/index.ts` (ลอนดอนใช้ `weur` สิงคโปร์ใช้ `apac-se`)
 2. ที่หน้าโปรเจกต์กด **Connect** แล้วคัดลอก connection string ของ **Session pooler** (port 5432)
 3. สร้างฐานข้อมูล คำสั่งจะถามรหัสผ่านของ `admin` ซึ่งต้องยาว 12 ตัวอักษรขึ้นไป
 
@@ -45,11 +45,27 @@
 
 ## ครั้งถัดไป
 
-- แก้โค้ดแล้วรัน `npm run deploy` ในโฟลเดอร์นี้ container เดิมถูกแทนที่เมื่อมีคำขอแรกหลัง deploy
+- แก้โค้ดแล้วรัน `npm run deploy` container เดิมถูกแทนที่เมื่อมีคำขอแรกหลัง deploy
 - ถ้าเพิ่ม migration ให้รัน `npx supabase db push --remote=<project ref>` ก่อน deploy
-- `db:setup --cloud` ตั้งรหัสผ่านของ `admin` และของ API ใหม่ทุกครั้ง จึงต้อง deploy ตาม
+- `db:setup --cloud` ตั้งรหัสผ่านของ `admin` และของ API ใหม่ทุกครั้ง จึงต้อง deploy ตาม ถ้าแค่ลืมรหัส `admin` ให้เพิ่ม `--only-admin` ซึ่งไม่ต้อง deploy
 
 container หยุดเองเมื่อไม่มีคนใช้ 15 นาที คนแรกหลังจากนั้นต้องรอให้ระบบเริ่มใหม่
+
+## Deploy จาก GitHub (Workers Builds)
+
+ตั้งค่าที่ Cloudflare dashboard > โปรเจกต์ที่เชื่อม GitHub > **Settings** > **Build**
+
+| ช่อง | ค่า |
+|---|---|
+| Root directory | เว้นว่าง หรือ `/` |
+| Build command | `npm run build` (บน Cloudflare คำสั่งนี้ไม่ build อะไร เพราะขั้น deploy build image ให้) |
+| Deploy command | `npm run deploy` |
+| Build variables and secrets | `DATABASE_URL` แบบ Secret ใช้ค่าจาก `deploy/cloudflare/.env.cloud` |
+| API token | token ที่มีสิทธิ์ **Containers: Edit** ด้วย เพราะ token ที่ Cloudflare สร้างให้ไม่มีสิทธิ์นี้ในรายการ |
+
+- ชื่อเว็บจะเป็นชื่อโปรเจกต์นั้น ไม่ใช่ `personnel` และต้องเปิด Access ที่โปรเจกต์นั้น
+- ทุกครั้งที่ push เข้า `main` ระบบจะ deploy ทันที
+- ถ้ารัน `db:setup --cloud` แบบไม่มี `--only-admin` ต้องแก้ `DATABASE_URL` ในหน้านี้ตาม
 
 ## ลองบนเครื่องนี้
 

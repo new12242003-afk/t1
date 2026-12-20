@@ -13,6 +13,8 @@
  * Copy the string from Connect in the Supabase dashboard; its password is not needed. The steps
  * are the same, but DATABASE_URL goes to deploy/cloudflare/.env.cloud. Synthetic data is only
  * added with --demo.
+ *
+ * --only-admin does step 4 alone, so the API keeps its password.
  */
 import { spawnSync } from "node:child_process";
 import { randomBytes } from "node:crypto";
@@ -62,19 +64,22 @@ function writeEnv(path, name, value) {
 }
 
 const target = databaseTarget();
+const onlyAdmin = process.argv.includes("--only-admin");
 const password = await adminPassword();
 if (!password) throw new Error("The administrator needs a password");
 if (target.cli.length > 0 && password.length < 12) throw new Error("A hosted database needs an administrator password of 12 characters or more");
 
-console.log("1/4 database and migrations");
-if (target.cli.length > 0) {
-  supabase(["db", "push", ...target.cli]);
-} else {
-  supabase(["db", "start"]);
-  supabase(["migration", "up"]);
+if (!onlyAdmin) {
+  console.log("1/4 database and migrations");
+  if (target.cli.length > 0) {
+    supabase(["db", "push", ...target.cli]);
+  } else {
+    supabase(["db", "start"]);
+    supabase(["migration", "up"]);
+  }
 }
 
-if (target.withDemo) {
+if (!onlyAdmin && target.withDemo) {
   console.log("2/4 synthetic data");
   const demo = spawnSync(process.execPath, ["--disable-warning=MODULE_TYPELESS_PACKAGE_JSON", join(rootDir, "supabase/demo/build-sql.ts")], {
     encoding: "utf8",
@@ -84,10 +89,12 @@ if (target.withDemo) {
   runSql(demo.stdout, target.cli);
 }
 
-console.log("3/4 login of the API");
-const apiPassword = randomBytes(32).toString("hex");
-runSql(`alter role app_api password '${apiPassword}'`, target.cli);
-writeEnv(target.envFile, "DATABASE_URL", target.url(apiPassword));
+if (!onlyAdmin) {
+  console.log("3/4 login of the API");
+  const apiPassword = randomBytes(32).toString("hex");
+  runSql(`alter role app_api password '${apiPassword}'`, target.cli);
+  writeEnv(target.envFile, "DATABASE_URL", target.url(apiPassword));
+}
 
 console.log("4/4 administrator");
 const adminSql = cargo(["run", "--quiet", "--release", "-p", "api", "--", "admin-sql", ADMIN], {
